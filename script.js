@@ -54,3 +54,17 @@ wishForm.addEventListener('submit', (e) => {
   wishList.prepend(item);
   wishForm.reset();
 });
+// Pemutar Musik Otomatis & Tombol Kontrol
+const audio = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-toggle');
+
+document.getElementById('open-btn').addEventListener('click', () => audio.play());
+musicBtn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
+
+// Animasi Muncul Saat Halaman Digulir
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.section-box').forEach(el => {
+    el.classList.add('reveal');
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+  });
+});
